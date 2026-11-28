@@ -1,10 +1,13 @@
 # 安全的信息传输工具 Secure Message Transfer Tool
 
-本工具可以让两个人在不安全的通信信道上，以文件为载体，安全的传递信息
+本工具可以让两个人在不安全的通信信道上，以文件为载体，安全的传递信息。
+
+This tool enables two people to securely exchange information
+over an insecure communication channel, using files as the medium.
 
 ## 使用
 
-> 以命令行程序使用，参考：`/cmd/cli/script/manual.md`
+> 以命令行程序使用，参考：`/cmd/cli/script/manual.md`  
 > 以图形化界面程序使用，参考：`/cmd/gui/components/utils.go helpText`
 
 > 我们会提供一些平台的可执行程序，但我们建议你阅读源代码后自行编译。
@@ -13,12 +16,10 @@
 
 程序会在当前目录创建和读取文件，请在一个单独的路径中启动程序。
 
-> 在 Windows + GoLand 上遇到的非代码问题（例如被杀软沙盒拖去多跑一次、两次工作目录不一致），参考：
-> `/doc/troubleshooting_windows.md`
-
 编译：以命令行形式使用无需外部依赖 (go install)，以GUI形式使用需要安装依赖
 
 - fyne存在交叉编译问题：仅根据文档中要求下载的内容，无法在linux上编译windows的可执行程序，所以gui的编译脚本也仅供参考
+- fyne依赖cgo，如果编译环境和你的系统的glibc版本不兼容，则我们提供的gui程序在你的设备上可能无法运行，所以我们不提供gui程序
 
 [下载go、C编译器和系统显卡驱动程序](https://docs.fyne.io/started/quick/)
 
@@ -27,12 +28,6 @@ go get fyne.io/fyne/v2@latest
 go install fyne.io/tools/cmd/fyne@latest
 ```
 
-### GUI
-
-fyne依赖cgo，如果编译环境和你的系统的glibc版本不兼容，则可执行程序无法使用。  
-因此我们提供的gui的二进制文件在你的设备上无法运行是有可能的，附使用截图。
-
-![linux](doc/linux_use.png)
 ![windows](doc/windows_use.png)
 
 ## 技术准备
